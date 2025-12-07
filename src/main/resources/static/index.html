@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dating Application</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💕 Dating Application 💕</h1>
+        </header>
+
+        <div class="heart-container">
+            <div class="heart"></div>
+        </div>
+
+        <div class="content">
+            <div class="tabs">
+                <button class="tab-button active" onclick="showTab('register')">Register User</button>
+                <button class="tab-button" onclick="showTab('users')">View Users</button>
+            </div>
+
+            <!-- Register/Update User Form -->
+            <div id="register-tab" class="tab-content active">
+                <h2 id="form-title">Register New User</h2>
+                <form id="user-form" onsubmit="handleSubmit(event)">
+                    <input type="hidden" id="user-id" value="">
+                    
+                    <div class="form-group">
+                        <label for="name">Name *</label>
+                        <input type="text" id="name" name="name" required minlength="2" maxlength="50">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age *</label>
+                        <input type="number" id="age" name="age" required min="18" max="120">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bio">Bio</label>
+                        <textarea id="bio" name="bio" rows="4" maxlength="500"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="submit-btn">Register</button>
+                        <button type="button" id="cancel-btn" onclick="resetForm()" style="display: none;">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Users List -->
+            <div id="users-tab" class="tab-content">
+                <h2>All Users</h2>
+                <div id="users-list" class="users-list"></div>
+            </div>
+        </div>
+
+        <div id="message" class="message"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
